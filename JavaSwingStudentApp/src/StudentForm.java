@@ -2,57 +2,67 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.sql.*;
+import java.text.SimpleDateFormat;
 
 /**
- * Java Swing app - Student Registration
- *
- * Saves students into the SAME MySQL database (school_db) that the
- * VB.NET app uses. Every record saved here is marked "Java".
+ * Java Swing app - saves into the SAME database (vb_tutorial)
+ * as the VB.NET app. The connection is in DBConnection.java.
  */
 public class StudentForm extends JFrame {
 
-    // ---------- 1. Database settings (same as the VB.NET app) ----------
-    static final String DB_URL  = "jdbc:mysql://localhost:3306/school_db";
-    static final String DB_USER = "student_user";
-    static final String DB_PASS = "student123";
-
-    // ---------- 2. The controls on the form ----------
-    JTextField txtName  = new JTextField(20);
-    JComboBox<String> cboCourse = new JComboBox<>(new String[] {"BSIT", "BSCS", "BSIS", "BSEMC"});
-    JComboBox<String> cboYear   = new JComboBox<>(new String[] {"1", "2", "3", "4"});
-    JTextField txtEmail = new JTextField(20);
+    // ---------- The controls on the form ----------
+    JTextField txtName = new JTextField(20);
+    JTextField txtAge  = new JTextField(5);
+    JRadioButton radMale   = new JRadioButton("Male");
+    JRadioButton radFemale = new JRadioButton("Female");
+    ButtonGroup genderGroup = new ButtonGroup();          // only one can be picked
+    JSpinner dtpBirthday = new JSpinner(new SpinnerDateModel()); // date picker
+    JComboBox<String> cmbProgram = new JComboBox<>(new String[] {"BSIT", "BSCS", "BSIS"});
     JButton btnSave    = new JButton("Save");
     JButton btnClear   = new JButton("Clear");
     JButton btnRefresh = new JButton("Refresh List");
 
-    // Table that shows ALL students (from both apps)
-    DefaultTableModel model = new DefaultTableModel(
-            new String[] {"ID", "Full Name", "Course", "Year", "Email", "Saved From"}, 0);
-    JTable table = new JTable(model);
+    // Holds "Male" or "Female" (set by the radio buttons)
+    String gender = "";
 
-    // ---------- 3. Build the window ----------
+    // Table that shows ALL records (from both apps)
+    DefaultTableModel model = new DefaultTableModel(
+            new String[] {"id", "fname", "age", "gender", "birthday", "program", "saved_from"}, 0);
+    JTable dgvRecords = new JTable(model);
+
+    // ---------- Build the window ----------
     public StudentForm() {
         setTitle("Java Swing - Student Registration");
-        setSize(640, 480);
+        setSize(640, 520);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // Title label at the top
         JLabel lblTitle = new JLabel("Student Registration (Java Swing)", SwingConstants.CENTER);
         lblTitle.setFont(new Font("SansSerif", Font.BOLD, 18));
         lblTitle.setBorder(BorderFactory.createEmptyBorder(10, 0, 5, 0));
 
-        // Input panel: labels on the left, boxes on the right
-        JPanel inputPanel = new JPanel(new GridLayout(4, 2, 8, 8)); // 4 rows, 2 columns
+        // Gender: two radio buttons side by side
+        genderGroup.add(radMale);
+        genderGroup.add(radFemale);
+        JPanel genderPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+        genderPanel.add(radMale);
+        genderPanel.add(radFemale);
+
+        // Birthday shows as year-month-day
+        dtpBirthday.setEditor(new JSpinner.DateEditor(dtpBirthday, "yyyy-MM-dd"));
+        cmbProgram.setSelectedIndex(-1);
+
+        // Input panel: labels on the left, inputs on the right
+        JPanel inputPanel = new JPanel(new GridLayout(5, 2, 8, 6)); // 5 rows, 2 columns
         inputPanel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createTitledBorder("Enter Student Information"),
                 BorderFactory.createEmptyBorder(5, 10, 5, 10)));
-        inputPanel.add(new JLabel("Full Name:"));   inputPanel.add(txtName);
-        inputPanel.add(new JLabel("Course:"));      inputPanel.add(cboCourse);
-        inputPanel.add(new JLabel("Year Level:"));  inputPanel.add(cboYear);
-        inputPanel.add(new JLabel("Email:"));       inputPanel.add(txtEmail);
+        inputPanel.add(new JLabel("Name:"));     inputPanel.add(txtName);
+        inputPanel.add(new JLabel("Age:"));      inputPanel.add(txtAge);
+        inputPanel.add(new JLabel("Gender:"));   inputPanel.add(genderPanel);
+        inputPanel.add(new JLabel("Birthday:")); inputPanel.add(dtpBirthday);
+        inputPanel.add(new JLabel("Program:"));  inputPanel.add(cmbProgram);
 
-        // Buttons
         JPanel buttonPanel = new JPanel();
         buttonPanel.add(btnSave);
         buttonPanel.add(btnClear);
@@ -63,94 +73,110 @@ public class StudentForm extends JFrame {
         topPanel.add(inputPanel, BorderLayout.CENTER);
         topPanel.add(buttonPanel, BorderLayout.SOUTH);
 
-        JScrollPane tablePanel = new JScrollPane(table);
-        tablePanel.setBorder(BorderFactory.createTitledBorder("All Students in school_db (VB.NET + Java)"));
+        JScrollPane tablePanel = new JScrollPane(dgvRecords);
+        tablePanel.setBorder(BorderFactory.createTitledBorder("All Records in vb_tutorial (VB.NET + Java)"));
 
         getRootPane().setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10)); // margin
         add(topPanel, BorderLayout.NORTH);
         add(tablePanel, BorderLayout.CENTER);
 
-        // What happens when each button is clicked
-        btnSave.addActionListener(e -> saveStudent());
-        btnClear.addActionListener(e -> clearForm());
-        btnRefresh.addActionListener(e -> loadStudents());
+        // What happens when you click things
+        radMale.addActionListener(e -> gender = "Male");
+        radFemale.addActionListener(e -> gender = "Female");
+        btnSave.addActionListener(e -> saveRecord());
+        btnClear.addActionListener(e -> clearFields());
+        btnRefresh.addActionListener(e -> loadRecords());
 
-        loadStudents(); // show the list when the window opens
     }
 
-    // ---------- 4. Open a connection to MySQL ----------
-    Connection getConnection() throws SQLException {
-        return DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+    // ---------- When the window opens: test the connection ----------
+    void testConnection() {
+        try (Connection conn = DBConnection.openCon()) {
+            JOptionPane.showMessageDialog(this, "Connected to database!");
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, ex.toString());
+        }
+        loadRecords();
     }
 
-    // ---------- 5. SAVE button: insert the input into the database ----------
-    void saveStudent() {
-        String name  = txtName.getText().trim();
-        String email = txtEmail.getText().trim();
-
-        // Simple check: name is required
-        if (name.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Please enter the full name.");
+    // ---------- SAVE button: INSERT the record ----------
+    void saveRecord() {
+        if (txtName.getText().isEmpty() || txtAge.getText().isEmpty()
+                || gender.isEmpty() || cmbProgram.getSelectedIndex() == -1) {
+            JOptionPane.showMessageDialog(this, "Please fill in all fields.");
+            return;
+        }
+        if (!txtAge.getText().matches("\\d+")) {
+            JOptionPane.showMessageDialog(this, "Age must be a number.");
             return;
         }
 
-        String sql = "INSERT INTO students (full_name, course, year_level, email, source_app) "
-                   + "VALUES (?, ?, ?, ?, ?)";
+        String birthday = new SimpleDateFormat("yyyy-MM-dd").format(dtpBirthday.getValue());
+
+        // ? marks are filled in below (safer than joining strings with +)
+        String sql = "INSERT INTO tbl_sample (fname, age, gender, birthday, program, saved_from) "
+                   + "VALUES (?, ?, ?, ?, ?, 'Java')";
 
         // try-with-resources closes the connection for us automatically
-        try (Connection con = getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection conn = DBConnection.openCon();
+             PreparedStatement cmd = conn.prepareStatement(sql)) {
 
-            ps.setString(1, name);
-            ps.setString(2, cboCourse.getSelectedItem().toString());
-            ps.setInt(3, Integer.parseInt(cboYear.getSelectedItem().toString()));
-            ps.setString(4, email);
-            ps.setString(5, "Java");          // mark that this came from the Java app
-            ps.executeUpdate();
+            cmd.setString(1, txtName.getText());
+            cmd.setInt(2, Integer.parseInt(txtAge.getText()));
+            cmd.setString(3, gender);
+            cmd.setString(4, birthday);
+            cmd.setString(5, cmbProgram.getSelectedItem().toString());
+            cmd.executeUpdate();
 
-            JOptionPane.showMessageDialog(this, "Student saved to database!");
-            clearForm();
-            loadStudents();
-
+            JOptionPane.showMessageDialog(this, "Successfully added!");
+            clearFields();
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
+            JOptionPane.showMessageDialog(this, ex.toString());
         }
+        loadRecords();
     }
 
-    // ---------- 6. Show all students in the table ----------
-    void loadStudents() {
+    // ---------- Show all records (from VB.NET and Java) ----------
+    void loadRecords() {
         model.setRowCount(0); // remove old rows
 
-        try (Connection con = getConnection();
-             Statement st = con.createStatement();
-             ResultSet rs = st.executeQuery("SELECT * FROM students ORDER BY id")) {
+        try (Connection conn = DBConnection.openCon();
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("SELECT * FROM tbl_sample ORDER BY id")) {
 
             while (rs.next()) {
                 model.addRow(new Object[] {
                         rs.getInt("id"),
-                        rs.getString("full_name"),
-                        rs.getString("course"),
-                        rs.getInt("year_level"),
-                        rs.getString("email"),
-                        rs.getString("source_app")
+                        rs.getString("fname"),
+                        rs.getInt("age"),
+                        rs.getString("gender"),
+                        rs.getString("birthday"),
+                        rs.getString("program"),
+                        rs.getString("saved_from")
                 });
             }
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this, "Cannot load students: " + ex.getMessage());
+            JOptionPane.showMessageDialog(this, ex.toString());
         }
     }
 
-    // ---------- 7. CLEAR button ----------
-    void clearForm() {
+    // ---------- Empty the form after saving ----------
+    void clearFields() {
         txtName.setText("");
-        txtEmail.setText("");
-        cboCourse.setSelectedIndex(0);
-        cboYear.setSelectedIndex(0);
+        txtAge.setText("");
+        genderGroup.clearSelection();
+        gender = "";
+        dtpBirthday.setValue(new java.util.Date());
+        cmbProgram.setSelectedIndex(-1);
         txtName.requestFocus();
     }
 
-    // ---------- 8. Start the program ----------
+    // ---------- Start the program ----------
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new StudentForm().setVisible(true));
+        SwingUtilities.invokeLater(() -> {
+            StudentForm form = new StudentForm();
+            form.setVisible(true);
+            form.testConnection();
+        });
     }
 }

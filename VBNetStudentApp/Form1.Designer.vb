@@ -23,141 +23,172 @@ Partial Class Form1
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.lblTitle = New System.Windows.Forms.Label()
-        Me.grpInput = New System.Windows.Forms.GroupBox()
         Me.lblName = New System.Windows.Forms.Label()
         Me.txtName = New System.Windows.Forms.TextBox()
-        Me.lblCourse = New System.Windows.Forms.Label()
-        Me.cboCourse = New System.Windows.Forms.ComboBox()
-        Me.lblYear = New System.Windows.Forms.Label()
-        Me.cboYear = New System.Windows.Forms.ComboBox()
-        Me.lblEmail = New System.Windows.Forms.Label()
-        Me.txtEmail = New System.Windows.Forms.TextBox()
+        Me.lblAge = New System.Windows.Forms.Label()
+        Me.txtAge = New System.Windows.Forms.TextBox()
+        Me.lblGender = New System.Windows.Forms.Label()
+        Me.radMale = New System.Windows.Forms.RadioButton()
+        Me.radFemale = New System.Windows.Forms.RadioButton()
+        Me.lblBirthday = New System.Windows.Forms.Label()
+        Me.dtpBirthday = New System.Windows.Forms.DateTimePicker()
+        Me.lblProgram = New System.Windows.Forms.Label()
+        Me.cmbProgram = New System.Windows.Forms.ComboBox()
+        Me.grpInput = New System.Windows.Forms.GroupBox()
         Me.btnSave = New System.Windows.Forms.Button()
         Me.btnClear = New System.Windows.Forms.Button()
         Me.btnRefresh = New System.Windows.Forms.Button()
         Me.grpList = New System.Windows.Forms.GroupBox()
-        Me.dgvStudents = New System.Windows.Forms.DataGridView()
+        Me.dgvRecords = New System.Windows.Forms.DataGridView()
         Me.grpInput.SuspendLayout()
         Me.grpList.SuspendLayout()
-        CType(Me.dgvStudents, System.ComponentModel.ISupportInitialize).BeginInit()
+        CType(Me.dgvRecords, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
         '
         'lblTitle
         '
+        Me.lblTitle.Name = "lblTitle"
         Me.lblTitle.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.0!, System.Drawing.FontStyle.Bold)
         Me.lblTitle.Location = New System.Drawing.Point(12, 9)
-        Me.lblTitle.Name = "lblTitle"
         Me.lblTitle.Size = New System.Drawing.Size(600, 30)
         Me.lblTitle.Text = "Student Registration (VB.NET)"
         Me.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter
         '
-        'grpInput
-        '
-        Me.grpInput.Controls.Add(Me.lblName)
-        Me.grpInput.Controls.Add(Me.txtName)
-        Me.grpInput.Controls.Add(Me.lblCourse)
-        Me.grpInput.Controls.Add(Me.cboCourse)
-        Me.grpInput.Controls.Add(Me.lblYear)
-        Me.grpInput.Controls.Add(Me.cboYear)
-        Me.grpInput.Controls.Add(Me.lblEmail)
-        Me.grpInput.Controls.Add(Me.txtEmail)
-        Me.grpInput.Location = New System.Drawing.Point(12, 45)
-        Me.grpInput.Name = "grpInput"
-        Me.grpInput.Size = New System.Drawing.Size(600, 140)
-        Me.grpInput.Text = "Enter Student Information"
-        '
         'lblName
         '
-        Me.lblName.Location = New System.Drawing.Point(15, 25)
+        Me.lblName.Name = "lblName"
+        Me.lblName.Location = New System.Drawing.Point(15, 28)
         Me.lblName.Size = New System.Drawing.Size(100, 20)
-        Me.lblName.Text = "Full Name:"
+        Me.lblName.Text = "Name:"
         '
         'txtName
         '
-        Me.txtName.Location = New System.Drawing.Point(130, 22)
         Me.txtName.Name = "txtName"
+        Me.txtName.Location = New System.Drawing.Point(130, 25)
         Me.txtName.Size = New System.Drawing.Size(450, 20)
         '
-        'lblCourse
+        'lblAge
         '
-        Me.lblCourse.Location = New System.Drawing.Point(15, 54)
-        Me.lblCourse.Size = New System.Drawing.Size(100, 20)
-        Me.lblCourse.Text = "Course:"
+        Me.lblAge.Name = "lblAge"
+        Me.lblAge.Location = New System.Drawing.Point(15, 57)
+        Me.lblAge.Size = New System.Drawing.Size(100, 20)
+        Me.lblAge.Text = "Age:"
         '
-        'cboCourse
+        'txtAge
         '
-        Me.cboCourse.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboCourse.Location = New System.Drawing.Point(130, 51)
-        Me.cboCourse.Name = "cboCourse"
-        Me.cboCourse.Size = New System.Drawing.Size(450, 21)
+        Me.txtAge.Name = "txtAge"
+        Me.txtAge.Location = New System.Drawing.Point(130, 54)
+        Me.txtAge.Size = New System.Drawing.Size(80, 20)
         '
-        'lblYear
+        'lblGender
         '
-        Me.lblYear.Location = New System.Drawing.Point(15, 83)
-        Me.lblYear.Size = New System.Drawing.Size(100, 20)
-        Me.lblYear.Text = "Year Level:"
+        Me.lblGender.Name = "lblGender"
+        Me.lblGender.Location = New System.Drawing.Point(15, 86)
+        Me.lblGender.Size = New System.Drawing.Size(100, 20)
+        Me.lblGender.Text = "Gender:"
         '
-        'cboYear
+        'radMale
         '
-        Me.cboYear.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
-        Me.cboYear.Location = New System.Drawing.Point(130, 80)
-        Me.cboYear.Name = "cboYear"
-        Me.cboYear.Size = New System.Drawing.Size(450, 21)
+        Me.radMale.Name = "radMale"
+        Me.radMale.Location = New System.Drawing.Point(130, 83)
+        Me.radMale.Size = New System.Drawing.Size(70, 20)
+        Me.radMale.Text = "Male"
         '
-        'lblEmail
+        'radFemale
         '
-        Me.lblEmail.Location = New System.Drawing.Point(15, 112)
-        Me.lblEmail.Size = New System.Drawing.Size(100, 20)
-        Me.lblEmail.Text = "Email:"
+        Me.radFemale.Name = "radFemale"
+        Me.radFemale.Location = New System.Drawing.Point(210, 83)
+        Me.radFemale.Size = New System.Drawing.Size(80, 20)
+        Me.radFemale.Text = "Female"
         '
-        'txtEmail
+        'lblBirthday
         '
-        Me.txtEmail.Location = New System.Drawing.Point(130, 109)
-        Me.txtEmail.Name = "txtEmail"
-        Me.txtEmail.Size = New System.Drawing.Size(450, 20)
+        Me.lblBirthday.Name = "lblBirthday"
+        Me.lblBirthday.Location = New System.Drawing.Point(15, 115)
+        Me.lblBirthday.Size = New System.Drawing.Size(100, 20)
+        Me.lblBirthday.Text = "Birthday:"
+        '
+        'dtpBirthday
+        '
+        Me.dtpBirthday.Name = "dtpBirthday"
+        Me.dtpBirthday.Format = System.Windows.Forms.DateTimePickerFormat.Short
+        Me.dtpBirthday.Location = New System.Drawing.Point(130, 112)
+        Me.dtpBirthday.Size = New System.Drawing.Size(200, 20)
+        '
+        'lblProgram
+        '
+        Me.lblProgram.Name = "lblProgram"
+        Me.lblProgram.Location = New System.Drawing.Point(15, 144)
+        Me.lblProgram.Size = New System.Drawing.Size(100, 20)
+        Me.lblProgram.Text = "Program:"
+        '
+        'cmbProgram
+        '
+        Me.cmbProgram.Name = "cmbProgram"
+        Me.cmbProgram.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList
+        Me.cmbProgram.Location = New System.Drawing.Point(130, 141)
+        Me.cmbProgram.Size = New System.Drawing.Size(200, 21)
+        '
+        'grpInput
+        '
+        Me.grpInput.Name = "grpInput"
+        Me.grpInput.Location = New System.Drawing.Point(12, 45)
+        Me.grpInput.Size = New System.Drawing.Size(600, 172)
+        Me.grpInput.Text = "Enter Student Information"
+        Me.grpInput.Controls.Add(Me.lblName)
+        Me.grpInput.Controls.Add(Me.txtName)
+        Me.grpInput.Controls.Add(Me.lblAge)
+        Me.grpInput.Controls.Add(Me.txtAge)
+        Me.grpInput.Controls.Add(Me.lblGender)
+        Me.grpInput.Controls.Add(Me.radMale)
+        Me.grpInput.Controls.Add(Me.radFemale)
+        Me.grpInput.Controls.Add(Me.lblBirthday)
+        Me.grpInput.Controls.Add(Me.dtpBirthday)
+        Me.grpInput.Controls.Add(Me.lblProgram)
+        Me.grpInput.Controls.Add(Me.cmbProgram)
         '
         'btnSave
         '
-        Me.btnSave.Location = New System.Drawing.Point(180, 195)
         Me.btnSave.Name = "btnSave"
+        Me.btnSave.Location = New System.Drawing.Point(180, 227)
         Me.btnSave.Size = New System.Drawing.Size(80, 28)
         Me.btnSave.Text = "Save"
         '
         'btnClear
         '
-        Me.btnClear.Location = New System.Drawing.Point(270, 195)
         Me.btnClear.Name = "btnClear"
+        Me.btnClear.Location = New System.Drawing.Point(270, 227)
         Me.btnClear.Size = New System.Drawing.Size(80, 28)
         Me.btnClear.Text = "Clear"
         '
         'btnRefresh
         '
-        Me.btnRefresh.Location = New System.Drawing.Point(360, 195)
         Me.btnRefresh.Name = "btnRefresh"
+        Me.btnRefresh.Location = New System.Drawing.Point(360, 227)
         Me.btnRefresh.Size = New System.Drawing.Size(100, 28)
         Me.btnRefresh.Text = "Refresh List"
         '
         'grpList
         '
-        Me.grpList.Controls.Add(Me.dgvStudents)
-        Me.grpList.Location = New System.Drawing.Point(12, 232)
         Me.grpList.Name = "grpList"
+        Me.grpList.Location = New System.Drawing.Point(12, 264)
         Me.grpList.Size = New System.Drawing.Size(600, 200)
-        Me.grpList.Text = "All Students in school_db (VB.NET + Java)"
+        Me.grpList.Text = "All Records in vb_tutorial (VB.NET + Java)"
+        Me.grpList.Controls.Add(Me.dgvRecords)
         '
-        'dgvStudents
+        'dgvRecords
         '
-        Me.dgvStudents.AllowUserToAddRows = False
-        Me.dgvStudents.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
-        Me.dgvStudents.Location = New System.Drawing.Point(10, 20)
-        Me.dgvStudents.Name = "dgvStudents"
-        Me.dgvStudents.ReadOnly = True
-        Me.dgvStudents.RowHeadersVisible = False
-        Me.dgvStudents.Size = New System.Drawing.Size(580, 170)
+        Me.dgvRecords.Name = "dgvRecords"
+        Me.dgvRecords.AllowUserToAddRows = False
+        Me.dgvRecords.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill
+        Me.dgvRecords.Location = New System.Drawing.Point(10, 20)
+        Me.dgvRecords.ReadOnly = True
+        Me.dgvRecords.RowHeadersVisible = False
+        Me.dgvRecords.Size = New System.Drawing.Size(580, 170)
         '
         'Form1
         '
-        Me.ClientSize = New System.Drawing.Size(624, 444)
+        Me.ClientSize = New System.Drawing.Size(624, 476)
         Me.Controls.Add(Me.lblTitle)
         Me.Controls.Add(Me.grpInput)
         Me.Controls.Add(Me.btnSave)
@@ -172,23 +203,26 @@ Partial Class Form1
         Me.grpInput.ResumeLayout(False)
         Me.grpInput.PerformLayout()
         Me.grpList.ResumeLayout(False)
-        CType(Me.dgvStudents, System.ComponentModel.ISupportInitialize).EndInit()
+        CType(Me.dgvRecords, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
     End Sub
 
     Friend WithEvents lblTitle As System.Windows.Forms.Label
-    Friend WithEvents grpInput As System.Windows.Forms.GroupBox
     Friend WithEvents lblName As System.Windows.Forms.Label
     Friend WithEvents txtName As System.Windows.Forms.TextBox
-    Friend WithEvents lblCourse As System.Windows.Forms.Label
-    Friend WithEvents cboCourse As System.Windows.Forms.ComboBox
-    Friend WithEvents lblYear As System.Windows.Forms.Label
-    Friend WithEvents cboYear As System.Windows.Forms.ComboBox
-    Friend WithEvents lblEmail As System.Windows.Forms.Label
-    Friend WithEvents txtEmail As System.Windows.Forms.TextBox
+    Friend WithEvents lblAge As System.Windows.Forms.Label
+    Friend WithEvents txtAge As System.Windows.Forms.TextBox
+    Friend WithEvents lblGender As System.Windows.Forms.Label
+    Friend WithEvents radMale As System.Windows.Forms.RadioButton
+    Friend WithEvents radFemale As System.Windows.Forms.RadioButton
+    Friend WithEvents lblBirthday As System.Windows.Forms.Label
+    Friend WithEvents dtpBirthday As System.Windows.Forms.DateTimePicker
+    Friend WithEvents lblProgram As System.Windows.Forms.Label
+    Friend WithEvents cmbProgram As System.Windows.Forms.ComboBox
+    Friend WithEvents grpInput As System.Windows.Forms.GroupBox
     Friend WithEvents btnSave As System.Windows.Forms.Button
     Friend WithEvents btnClear As System.Windows.Forms.Button
     Friend WithEvents btnRefresh As System.Windows.Forms.Button
     Friend WithEvents grpList As System.Windows.Forms.GroupBox
-    Friend WithEvents dgvStudents As System.Windows.Forms.DataGridView
+    Friend WithEvents dgvRecords As System.Windows.Forms.DataGridView
 End Class

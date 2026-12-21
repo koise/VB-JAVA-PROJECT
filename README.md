@@ -1,78 +1,90 @@
 # VB.NET + Java Swing → One MySQL Database
 
 Two separate beginner projects that both **accept user input** and **save it into the same MySQL database**.
+The VB.NET part follows the usual YouTube tutorial steps (XAMPP + MySQL connector + `Module1` with `openCon()`).
 
 | Project | Language / GUI | Folder |
 |---|---|---|
 | App 1 | VB.NET Windows Forms | `VBNetStudentApp/` |
 | App 2 | Java Swing | `JavaSwingStudentApp/` |
-| Shared database | MySQL (`school_db`, table `students`) | `database/school_db.sql` |
-
-Both apps use the **same connection details**:
-
-```
-Server:   localhost   Port: 3306
-Database: school_db
-User:     student_user
-Password: student123
-```
-
-Each saved row has a `source_app` column (`VB.NET` or `Java`), so you can see which app saved it.
+| Shared database | MySQL (`vb_tutorial`, table `tbl_sample`) | `database/vb_tutorial.sql` |
 
 ```
  VB.NET Form  ──┐
-                ├──►  MySQL: school_db.students
+                ├──►  MySQL (XAMPP): vb_tutorial.tbl_sample
  Java Swing   ──┘
 ```
 
----
+Both apps log in the same way (XAMPP default):
 
-## Step 1 – Create the database (do this once)
-
-1. Install **MySQL Server** + **MySQL Workbench** (or use XAMPP).
-2. Open MySQL Workbench → **File → Open SQL Script** → choose `database/school_db.sql` → click the ⚡ (Execute) button.
-
-Or on the command line:
-
-```bash
-mysql -u root -p < database/school_db.sql
+```
+server=localhost   username=root   password=(blank)   database=vb_tutorial
 ```
 
-> Using `root` instead? Just change the user/password at the top of `Form1.vb` and `StudentForm.java`.
+### The table
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | INT | Primary key, AUTO_INCREMENT |
+| `fname` | VARCHAR(60) | Full name |
+| `age` | INT | |
+| `gender` | VARCHAR(6) | `Male` / `Female` (6 characters max) |
+| `birthday` | DATE | |
+| `program` | VARCHAR(60) | BSIT, BSCS, BSIS |
+| `saved_from` | VARCHAR(10) | Extra: `VB.NET` or `Java`, to show which app saved the row |
 
 ---
 
-## Step 2 – Run the VB.NET app
+## Step 1 – Start XAMPP and create the database
 
-1. Open `VBNetStudentApp/VBNetStudentApp.vbproj` in **Visual Studio 2022**.
-2. The NuGet package **MySql.Data** restores automatically
-   (if not: *Project → Manage NuGet Packages → Browse → MySql.Data → Install*).
-3. Press **F5**.
-
-Files to read:
-- `Form1.vb` – all the code (Save / Clear / Refresh List)
-- `Form1.Designer.vb` – the controls on the form (made by the designer)
+1. Open the **XAMPP Control Panel** → click **Start** on **Apache** and **MySQL**.
+2. Go to <http://localhost/phpmyadmin> → **SQL** tab → paste the contents of `database/vb_tutorial.sql` → **Go**.
 
 ---
 
-## Step 3 – Run the Java Swing app
+## Step 2 – VB.NET app (Visual Studio 2019 / 2022)
+
+1. Install **MySQL Connector/NET** (8.0 or newer).
+2. Open `VBNetStudentApp/VBNetStudentApp.vbproj`.
+3. Make sure **MySql.Data** is referenced. NuGet restores it automatically. If you created your own project, add it yourself:
+   *Solution Explorer → right-click **References** → **Add Reference** → search `MySql.Data` → check it → OK*.
+4. Press **F5**. You should see **"Connected to database!"**.
+
+| File | What it does |
+|---|---|
+| `Module1.vb` | `Public conn As MySqlConnection`, `Public cmd As MySqlCommand`, and `Sub openCon()` with the connection string |
+| `Form1.vb` | Form_Load connection test, gender radio buttons, **Save** (`INSERT INTO tbl_sample`), clearing the fields |
+| `Form1.Designer.vb` | The controls: `txtName`, `txtAge`, `radMale`, `radFemale`, `dtpBirthday`, `cmbProgram`, `btnSave` |
+
+> **One difference from the video:** the video builds the INSERT by joining strings
+> (`"VALUES('" & txtName.Text & "', ...)"`). This project uses `@name`, `@age` ... parameters instead.
+> It works the same way, but a name like **O'Brien** won't break it and it's safe from SQL injection.
+
+---
+
+## Step 3 – Java Swing app
 
 The MySQL driver is already included: `JavaSwingStudentApp/lib/mysql-connector-j-8.4.0.jar`.
 
-**NetBeans / IntelliJ / Eclipse:** create a Java project, copy `src/StudentForm.java` into it,
-add `lib/mysql-connector-j-8.4.0.jar` as a library (NetBeans: right-click *Libraries → Add JAR/Folder*), then Run.
+| File | What it does |
+|---|---|
+| `src/DBConnection.java` | Same idea as `Module1.vb`: `openCon()` with URL, `root`, blank password |
+| `src/StudentForm.java` | The form: name, age, gender radio buttons, birthday, program, **Save** |
+
+**NetBeans / IntelliJ / Eclipse:** create a Java project, copy both `.java` files into its `src` folder,
+add `lib/mysql-connector-j-8.4.0.jar` as a library (NetBeans: right-click *Libraries → Add JAR/Folder*), then run `StudentForm`.
 
 **Command line** (inside `JavaSwingStudentApp/`):
 
 Windows:
 ```bash
-javac -d out src/StudentForm.java
+javac -d out src/*.java
 java -cp "out;lib/mysql-connector-j-8.4.0.jar" StudentForm
 ```
 
 Mac / Linux:
 ```bash
-javac -d out src/StudentForm.java
+javac -d out src/*.java
 java -cp "out:lib/mysql-connector-j-8.4.0.jar" StudentForm
 ```
 
@@ -80,53 +92,63 @@ java -cp "out:lib/mysql-connector-j-8.4.0.jar" StudentForm
 
 ## Step 4 – Check that both apps use ONE database
 
+In phpMyAdmin open `vb_tutorial` → `tbl_sample` → **Browse**, or run:
+
 ```sql
-SELECT * FROM school_db.students;
+SELECT * FROM tbl_sample;
 ```
 
 ---
 
 ## Screenshots (real runs of both apps)
 
-**1. VB.NET – enter data**
+**1. VB.NET – opens and tests the connection**
 
-![](screenshots/01_vbnet_enter_data.png)
+![](screenshots/01_vbnet_connected.png)
 
-**2. VB.NET – click Save**
+**2. VB.NET – enter name, age, gender, birthday, program**
 
-![](screenshots/02_vbnet_saved_message.png)
+![](screenshots/02_vbnet_enter_data.png)
 
-**3. VB.NET – record is in the database**
+**3. VB.NET – click Save**
 
-![](screenshots/03_vbnet_record_in_list.png)
+![](screenshots/03_vbnet_successfully_added.png)
 
-**4. Java Swing – opens and already shows the VB.NET record (same database!), enter data**
+**4. VB.NET – record saved (fields cleared)**
 
-![](screenshots/04_java_enter_data.png)
+![](screenshots/04_vbnet_record_in_list.png)
 
-**5. Java Swing – click Save**
+**5. Java Swing – opens and tests the connection**
 
-![](screenshots/05_java_saved_message.png)
+![](screenshots/05_java_connected.png)
 
-**6. Java Swing – both records (VB.NET + Java)**
+**6. Java Swing – already shows the VB.NET record (same database!), enter data**
 
-![](screenshots/06_java_both_records_in_list.png)
+![](screenshots/06_java_enter_data.png)
 
-**7. VB.NET – click Refresh List: the Java record appears too**
+**7. Java Swing – click Save**
 
-![](screenshots/07_vbnet_refresh_shows_java_record.png)
+![](screenshots/07_java_successfully_added.png)
 
-**8. Both apps side by side**
+**8. Java Swing – both records**
 
-![](screenshots/08_both_apps_same_database.png)
+![](screenshots/08_java_both_records.png)
 
-**9. MySQL – one table, rows from both apps**
+**9. VB.NET – click Refresh List: the Java record appears too**
 
-![](screenshots/09_mysql_one_database_both_records.png)
+![](screenshots/09_vbnet_refresh_shows_java_record.png)
 
-**10. Everything together**
+**10. Both apps side by side**
 
-![](screenshots/10_full_overview.png)
+![](screenshots/10_both_apps_same_database.png)
+
+**11. MySQL – one table, rows from both apps**
+
+![](screenshots/11_mysql_one_table_both_records.png)
+
+**12. Everything together**
+
+![](screenshots/12_full_overview.png)
 
 ---
 
@@ -134,8 +156,8 @@ SELECT * FROM school_db.students;
 
 | Error | Fix |
 |---|---|
-| `Access denied for user 'student_user'` | Run `database/school_db.sql` again, or change user/password in both apps |
-| `Unknown database 'school_db'` | You skipped Step 1 |
-| `Unable to connect to any of the specified MySQL hosts` / `Communications link failure` | MySQL server is not running (start it in XAMPP or Services) |
-| Java: `No suitable driver found` | The `.jar` in `lib/` is not on the classpath |
-| VB.NET: `Type 'MySqlConnection' is not defined` | Install the **MySql.Data** NuGet package |
+| `Unable to connect to any of the specified MySQL hosts` / `Communications link failure` | MySQL is not started in XAMPP |
+| `Unknown database 'vb_tutorial'` | You skipped Step 1 |
+| `Access denied for user 'root'` | Your root has a password. Put it in `Module1.vb` (`password=...`) and `DBConnection.java` (`PASSWORD = "..."`) |
+| VB.NET: `Type 'MySqlConnection' is not defined` | Add the **MySql.Data** reference (Step 2.3) |
+| Java: `No suitable driver found` | The `.jar` in `lib/` is not added as a library / not on the classpath |
