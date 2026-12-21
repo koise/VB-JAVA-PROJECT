@@ -35,6 +35,13 @@ server=localhost   username=root   password=(blank)   database=vb_tutorial
 
 ---
 
+## 🎬 Demo video
+
+[**video/demo.mp4**](video/demo.mp4) (78 seconds). It shows a real run of both apps:
+the VB.NET app saves a student, the Java app sees it and saves another, and MySQL shows both in one table.
+
+---
+
 ## Step 1 – Start XAMPP and create the database
 
 1. Open the **XAMPP Control Panel** → click **Start** on **Apache** and **MySQL**.
