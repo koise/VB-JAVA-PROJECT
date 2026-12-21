@@ -63,7 +63,7 @@ public class StudentForm extends JFrame {
         topPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         JScrollPane tablePanel = new JScrollPane(dgvRecords);
-        tablePanel.setBorder(BorderFactory.createTitledBorder("All Records in ydardelossantos_db (VB.NET + Java)"));
+        tablePanel.setBorder(BorderFactory.createTitledBorder("All Records in ydardelosreyes_db (VB.NET + Java)"));
 
         getRootPane().setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
         add(topPanel, BorderLayout.NORTH);

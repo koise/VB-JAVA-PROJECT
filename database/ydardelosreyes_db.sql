@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS ydardelossantos_db;
-USE ydardelossantos_db;
+CREATE DATABASE IF NOT EXISTS ydardelosreyes_db;
+USE ydardelosreyes_db;
 
 CREATE TABLE IF NOT EXISTS student_tbl (
     id         INT AUTO_INCREMENT PRIMARY KEY,

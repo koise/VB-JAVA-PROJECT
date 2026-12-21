@@ -117,7 +117,7 @@ Partial Class Form1
         Me.grpList.Name = "grpList"
         Me.grpList.Location = New System.Drawing.Point(12, 264)
         Me.grpList.Size = New System.Drawing.Size(600, 200)
-        Me.grpList.Text = "All Records in ydardelossantos_db (VB.NET + Java)"
+        Me.grpList.Text = "All Records in ydardelosreyes_db (VB.NET + Java)"
         Me.grpList.Controls.Add(Me.dgvRecords)
         Me.dgvRecords.Name = "dgvRecords"
         Me.dgvRecords.AllowUserToAddRows = False

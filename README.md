@@ -6,18 +6,18 @@ Two separate beginner projects that both **accept user input** and **save it int
 |---|---|---|
 | App 1 | VB.NET Windows Forms | `VBNetStudentApp/` |
 | App 2 | Java Swing | `JavaSwingStudentApp/` |
-| Shared database | MySQL (`ydardelossantos_db`, table `student_tbl`) | `database/ydardelossantos_db.sql` |
+| Shared database | MySQL (`ydardelosreyes_db`, table `student_tbl`) | `database/ydardelosreyes_db.sql` |
 
 ```
  VB.NET Form  ──┐
-                ├──►  MySQL: ydardelossantos_db.student_tbl
+                ├──►  MySQL: ydardelosreyes_db.student_tbl
  Java Swing   ──┘
 ```
 
 Both apps log in the same way (XAMPP default):
 
 ```
-server=localhost   username=root   password=(blank)   database=ydardelossantos_db
+server=localhost   username=root   password=(blank)   database=ydardelosreyes_db
 ```
 
 ### The table `student_tbl`
@@ -36,8 +36,8 @@ server=localhost   username=root   password=(blank)   database=ydardelossantos_d
 
 ## 🎬 Demo video
 
-[**video/demo.mp4**](video/demo.mp4) (90 seconds). It shows a real run on **Apache + MySQL 8.0 + phpMyAdmin**:
-the VB.NET app saves **Ydar Delos Santos**, the Java app sees that record and saves **Gambit Xmen**,
+[**video/demo.mp4**](video/demo.mp4) (28 seconds). It shows a real run on **Apache + MySQL 8.0 + phpMyAdmin**:
+the VB.NET app saves **Ydar Delos Reyes**, the Java app saves **Gambit Xmen**,
 and phpMyAdmin shows both rows in one table.
 
 ---
@@ -45,7 +45,7 @@ and phpMyAdmin shows both rows in one table.
 ## Step 1 – Start Apache and MySQL, then create the database
 
 1. Open the **XAMPP Control Panel** → click **Start** on **Apache** and **MySQL**.
-2. Go to <http://localhost/phpmyadmin> → **SQL** tab → paste the contents of `database/ydardelossantos_db.sql` → **Go**.
+2. Go to <http://localhost/phpmyadmin> → **SQL** tab → paste the contents of `database/ydardelosreyes_db.sql` → **Go**.
 
 ---
 
@@ -94,7 +94,7 @@ java -cp "out:lib/mysql-connector-j-8.4.0.jar" StudentForm
 
 ## Step 4 – Check that both apps use ONE database
 
-In phpMyAdmin, open `ydardelossantos_db` → `student_tbl` → **Browse**, or run:
+In phpMyAdmin, open `ydardelosreyes_db` → `student_tbl` → **Browse**, or run:
 
 ```sql
 SELECT * FROM student_tbl;
@@ -109,10 +109,10 @@ SELECT * FROM student_tbl;
 | **0. Apache and MySQL running** | ![](screenshots/00_apache_mysql_running.png) |
 | **1. phpMyAdmin: `student_tbl` is empty** | ![](screenshots/01_phpmyadmin_empty_table.png) |
 | **2. VB.NET: connected** | ![](screenshots/02_vbnet_connected.png) |
-| **3. VB.NET: enter Ydar Delos Santos** | ![](screenshots/03_vbnet_enter_data.png) |
+| **3. VB.NET: enter Ydar Delos Reyes** | ![](screenshots/03_vbnet_enter_data.png) |
 | **4. VB.NET: Save** | ![](screenshots/04_vbnet_successfully_added.png) |
 | **5. VB.NET: record saved** | ![](screenshots/05_vbnet_record_in_list.png) |
-| **6. Java: connected, already shows Ydar** | ![](screenshots/06_java_connected.png) |
+| **6. Java: connected** | ![](screenshots/06_java_connected.png) |
 | **7. Java: enter Gambit Xmen** | ![](screenshots/07_java_enter_data.png) |
 | **8. Java: Save** | ![](screenshots/08_java_successfully_added.png) |
 | **9. Java: both records** | ![](screenshots/09_java_both_records.png) |
@@ -127,8 +127,8 @@ SELECT * FROM student_tbl;
 | Error | Fix |
 |---|---|
 | `Unable to connect to any of the specified MySQL hosts` / `Communications link failure` | MySQL is not started |
-| `Unknown database 'ydardelossantos_db'` | You skipped Step 1 |
-| `Table 'ydardelossantos_db.student_tbl' doesn't exist` | Run `database/ydardelossantos_db.sql` again |
+| `Unknown database 'ydardelosreyes_db'` | You skipped Step 1 |
+| `Table 'ydardelosreyes_db.student_tbl' doesn't exist` | Run `database/ydardelosreyes_db.sql` again |
 | `Access denied for user 'root'` | Your root has a password. Put it in `Module1.vb` (`password=...`) and `DBConnection.java` (`PASSWORD = "..."`) |
 | VB.NET: `Type 'MySqlConnection' is not defined` | Add the **MySql.Data** reference |
 | Java: `No suitable driver found` | The `.jar` in `lib/` is not on the classpath |

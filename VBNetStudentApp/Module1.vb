@@ -6,7 +6,7 @@ Module Module1
     Public cmd As MySqlCommand
 
     Public Sub openCon()
-        conn = New MySqlConnection("server=localhost;username=root;password=;database=ydardelossantos_db")
+        conn = New MySqlConnection("server=localhost;username=root;password=;database=ydardelosreyes_db")
         conn.Open()
     End Sub
 
