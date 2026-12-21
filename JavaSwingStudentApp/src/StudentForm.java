@@ -4,33 +4,25 @@ import java.awt.*;
 import java.sql.*;
 import java.text.SimpleDateFormat;
 
-/**
- * Java Swing app - saves into the SAME database (vb_tutorial)
- * as the VB.NET app. The connection is in DBConnection.java.
- */
 public class StudentForm extends JFrame {
 
-    // ---------- The controls on the form ----------
     JTextField txtName = new JTextField(20);
     JTextField txtAge  = new JTextField(5);
     JRadioButton radMale   = new JRadioButton("Male");
     JRadioButton radFemale = new JRadioButton("Female");
-    ButtonGroup genderGroup = new ButtonGroup();          // only one can be picked
-    JSpinner dtpBirthday = new JSpinner(new SpinnerDateModel()); // date picker
+    ButtonGroup genderGroup = new ButtonGroup();
+    JSpinner dtpBirthday = new JSpinner(new SpinnerDateModel());
     JComboBox<String> cmbProgram = new JComboBox<>(new String[] {"BSIT", "BSCS", "BSIS"});
     JButton btnSave    = new JButton("Save");
     JButton btnClear   = new JButton("Clear");
     JButton btnRefresh = new JButton("Refresh List");
 
-    // Holds "Male" or "Female" (set by the radio buttons)
     String gender = "";
 
-    // Table that shows ALL records (from both apps)
     DefaultTableModel model = new DefaultTableModel(
             new String[] {"id", "fname", "age", "gender", "birthday", "program", "saved_from"}, 0);
     JTable dgvRecords = new JTable(model);
 
-    // ---------- Build the window ----------
     public StudentForm() {
         setTitle("Java Swing - Student Registration");
         setSize(640, 520);
@@ -41,19 +33,16 @@ public class StudentForm extends JFrame {
         lblTitle.setFont(new Font("SansSerif", Font.BOLD, 18));
         lblTitle.setBorder(BorderFactory.createEmptyBorder(10, 0, 5, 0));
 
-        // Gender: two radio buttons side by side
         genderGroup.add(radMale);
         genderGroup.add(radFemale);
         JPanel genderPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
         genderPanel.add(radMale);
         genderPanel.add(radFemale);
 
-        // Birthday shows as year-month-day
         dtpBirthday.setEditor(new JSpinner.DateEditor(dtpBirthday, "yyyy-MM-dd"));
         cmbProgram.setSelectedIndex(-1);
 
-        // Input panel: labels on the left, inputs on the right
-        JPanel inputPanel = new JPanel(new GridLayout(5, 2, 8, 6)); // 5 rows, 2 columns
+        JPanel inputPanel = new JPanel(new GridLayout(5, 2, 8, 6));
         inputPanel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createTitledBorder("Enter Student Information"),
                 BorderFactory.createEmptyBorder(5, 10, 5, 10)));
@@ -74,13 +63,12 @@ public class StudentForm extends JFrame {
         topPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         JScrollPane tablePanel = new JScrollPane(dgvRecords);
-        tablePanel.setBorder(BorderFactory.createTitledBorder("All Records in vb_tutorial (VB.NET + Java)"));
+        tablePanel.setBorder(BorderFactory.createTitledBorder("All Records in ydardelossantos_db (VB.NET + Java)"));
 
-        getRootPane().setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10)); // margin
+        getRootPane().setBorder(BorderFactory.createEmptyBorder(0, 10, 10, 10));
         add(topPanel, BorderLayout.NORTH);
         add(tablePanel, BorderLayout.CENTER);
 
-        // What happens when you click things
         radMale.addActionListener(e -> gender = "Male");
         radFemale.addActionListener(e -> gender = "Female");
         btnSave.addActionListener(e -> saveRecord());
@@ -89,7 +77,6 @@ public class StudentForm extends JFrame {
 
     }
 
-    // ---------- When the window opens: test the connection ----------
     void testConnection() {
         try (Connection conn = DBConnection.openCon()) {
             JOptionPane.showMessageDialog(this, "Connected to database!");
@@ -99,7 +86,6 @@ public class StudentForm extends JFrame {
         loadRecords();
     }
 
-    // ---------- SAVE button: INSERT the record ----------
     void saveRecord() {
         if (txtName.getText().isEmpty() || txtAge.getText().isEmpty()
                 || gender.isEmpty() || cmbProgram.getSelectedIndex() == -1) {
@@ -113,11 +99,9 @@ public class StudentForm extends JFrame {
 
         String birthday = new SimpleDateFormat("yyyy-MM-dd").format(dtpBirthday.getValue());
 
-        // ? marks are filled in below (safer than joining strings with +)
-        String sql = "INSERT INTO tbl_sample (fname, age, gender, birthday, program, saved_from) "
+        String sql = "INSERT INTO student_tbl (fname, age, gender, birthday, program, saved_from) "
                    + "VALUES (?, ?, ?, ?, ?, 'Java')";
 
-        // try-with-resources closes the connection for us automatically
         try (Connection conn = DBConnection.openCon();
              PreparedStatement cmd = conn.prepareStatement(sql)) {
 
@@ -136,13 +120,12 @@ public class StudentForm extends JFrame {
         loadRecords();
     }
 
-    // ---------- Show all records (from VB.NET and Java) ----------
     void loadRecords() {
-        model.setRowCount(0); // remove old rows
+        model.setRowCount(0);
 
         try (Connection conn = DBConnection.openCon();
              Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery("SELECT * FROM tbl_sample ORDER BY id")) {
+             ResultSet rs = st.executeQuery("SELECT * FROM student_tbl ORDER BY id")) {
 
             while (rs.next()) {
                 model.addRow(new Object[] {
@@ -160,7 +143,6 @@ public class StudentForm extends JFrame {
         }
     }
 
-    // ---------- Empty the form after saving ----------
     void clearFields() {
         txtName.setText("");
         txtAge.setText("");
@@ -171,7 +153,6 @@ public class StudentForm extends JFrame {
         txtName.requestFocus();
     }
 
-    // ---------- Start the program ----------
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             StudentForm form = new StudentForm();

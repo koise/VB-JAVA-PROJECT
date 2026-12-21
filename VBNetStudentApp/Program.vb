@@ -1,4 +1,3 @@
-' Starting point of the program: opens Form1
 Module Program
     Sub Main()
         Application.EnableVisualStyles()

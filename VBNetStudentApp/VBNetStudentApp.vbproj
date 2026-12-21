@@ -15,7 +15,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- MySQL connector for .NET (installed automatically by NuGet) -->
     <PackageReference Include="MySql.Data" Version="8.4.0" />
   </ItemGroup>
 
